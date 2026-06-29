@@ -1,0 +1,141 @@
+{
+  "a": [
+    { "emoji": "🍎", "label": "Apple" },
+    { "emoji": "✈️", "label": "Aeroplane" },
+    { "emoji": "🐜", "label": "Ant" }
+  ],
+  "b": [
+    { "emoji": "⚽", "label": "Ball" },
+    { "emoji": "🍌", "label": "Banana" },
+    { "emoji": "🐻", "label": "Bear" },
+    { "emoji": "🐝", "label": "Bee" },
+    { "emoji": "🚌", "label": "Bus" }
+  ],
+  "c": [
+    { "emoji": "🐱", "label": "Cat" },
+    { "emoji": "🚗", "label": "Car" },
+    { "emoji": "🎂", "label": "Cake" },
+    { "emoji": "🐮", "label": "Cow" }
+  ],
+  "d": [
+    { "emoji": "🐕", "label": "Dog" },
+    { "emoji": "🦆", "label": "Duck" },
+    { "emoji": "🐬", "label": "Dolphin" },
+    { "emoji": "🦕", "label": "Dinosaur" }
+  ],
+  "e": [
+    { "emoji": "🐘", "label": "Elephant" },
+    { "emoji": "🥚", "label": "Egg" },
+    { "emoji": "🦅", "label": "Eagle" }
+  ],
+  "f": [
+    { "emoji": "🐟", "label": "Fish" },
+    { "emoji": "🐸", "label": "Frog" },
+    { "emoji": "🌸", "label": "Flower" },
+    { "emoji": "🔥", "label": "Fire" }
+  ],
+  "g": [
+    { "emoji": "🍇", "label": "Grapes" },
+    { "emoji": "🦒", "label": "Giraffe" },
+    { "emoji": "🐐", "label": "Goat" }
+  ],
+  "h": [
+    { "emoji": "🏠", "label": "House" },
+    { "emoji": "🐴", "label": "Horse" },
+    { "emoji": "🎩", "label": "Hat" }
+  ],
+  "i": [
+    { "emoji": "🍦", "label": "Ice cream" },
+    { "emoji": "🧊", "label": "Ice" },
+    { "emoji": "🦔", "label": "Hedgehog" }
+  ],
+  "j": [
+    { "emoji": "🧃", "label": "Juice" },
+    { "emoji": "🪼", "label": "Jellyfish" },
+    { "emoji": "🎃", "label": "Jack-o-lantern" }
+  ],
+  "k": [
+    { "emoji": "🪁", "label": "Kite" },
+    { "emoji": "🦘", "label": "Kangaroo" },
+    { "emoji": "👑", "label": "King" }
+  ],
+  "l": [
+    { "emoji": "🦁", "label": "Lion" },
+    { "emoji": "🍋", "label": "Lemon" },
+    { "emoji": "🍃", "label": "Leaf" }
+  ],
+  "m": [
+    { "emoji": "🐵", "label": "Monkey" },
+    { "emoji": "🌙", "label": "Moon" },
+    { "emoji": "🐭", "label": "Mouse" },
+    { "emoji": "🍄", "label": "Mushroom" }
+  ],
+  "n": [
+    { "emoji": "🪺", "label": "Nest" },
+    { "emoji": "👃", "label": "Nose" },
+    { "emoji": "🌃", "label": "Night" }
+  ],
+  "o": [
+    { "emoji": "🍊", "label": "Orange" },
+    { "emoji": "🐙", "label": "Octopus" },
+    { "emoji": "🦉", "label": "Owl" }
+  ],
+  "p": [
+    { "emoji": "🐷", "label": "Pig" },
+    { "emoji": "🐧", "label": "Penguin" },
+    { "emoji": "🍕", "label": "Pizza" },
+    { "emoji": "✏️", "label": "Pencil" }
+  ],
+  "q": [
+    { "emoji": "👸", "label": "Queen" },
+    { "emoji": "🦆", "label": "Quack" }
+  ],
+  "r": [
+    { "emoji": "🐰", "label": "Rabbit" },
+    { "emoji": "🌈", "label": "Rainbow" },
+    { "emoji": "🚀", "label": "Rocket" },
+    { "emoji": "🤖", "label": "Robot" }
+  ],
+  "s": [
+    { "emoji": "⭐", "label": "Star" },
+    { "emoji": "🐍", "label": "Snake" },
+    { "emoji": "☀️", "label": "Sun" },
+    { "emoji": "🐑", "label": "Sheep" }
+  ],
+  "t": [
+    { "emoji": "🐯", "label": "Tiger" },
+    { "emoji": "🚂", "label": "Train" },
+    { "emoji": "🌳", "label": "Tree" },
+    { "emoji": "🐢", "label": "Turtle" }
+  ],
+  "u": [
+    { "emoji": "☂️", "label": "Umbrella" },
+    { "emoji": "🦄", "label": "Unicorn" }
+  ],
+  "v": [
+    { "emoji": "🚐", "label": "Van" },
+    { "emoji": "🎻", "label": "Violin" },
+    { "emoji": "🌋", "label": "Volcano" }
+  ],
+  "w": [
+    { "emoji": "🐋", "label": "Whale" },
+    { "emoji": "🍉", "label": "Watermelon" },
+    { "emoji": "💧", "label": "Water" },
+    { "emoji": "🐺", "label": "Wolf" }
+  ],
+  "x": [
+    { "emoji": "🩻", "label": "X-ray" },
+    { "emoji": "❌", "label": "X" },
+    { "emoji": "🎄", "label": "Xmas tree" }
+  ],
+  "y": [
+    { "emoji": "🪀", "label": "Yo-yo" },
+    { "emoji": "🛥️", "label": "Yacht" },
+    { "emoji": "🟡", "label": "Yellow" }
+  ],
+  "z": [
+    { "emoji": "🦓", "label": "Zebra" },
+    { "emoji": "⚡", "label": "Zap" },
+    { "emoji": "🐯", "label": "Tiger" }
+  ]
+}

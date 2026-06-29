@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Baby Typing — a toddler-safe keyboard where every letter reveals a familiar object."
+    />
+    <meta name="theme-color" content="#0f1729" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Baby Typing</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="parent-hold-zone" class="parent-hold-zone" aria-hidden="true"></div>
+      <section id="landing" class="landing">
+        <div class="landing__card">
+          <p class="landing__eyebrow">Learn letters through play</p>
+          <h1 class="landing__title">Baby Typing</h1>
+          <p class="landing__desc">
+            Every key shows a letter and a familiar object — smash, tap, or click for instant fun.
+          </p>
+          <ul class="landing__pills" aria-hidden="true">
+            <li>Keyboard</li>
+            <li>Touch</li>
+            <li>Letter + emoji</li>
+          </ul>
+          <button id="start-btn" class="landing__cta" type="button">Start smashing</button>
+        </div>
+        <footer class="landing__footer">
+          Parents: hold the top-left corner for 2 seconds, or type <kbd>parent</kbd>, to open settings.
+        </footer>
+      </section>
+
+      <section id="play" class="play" hidden>
+        <div id="play-canvas" class="play__canvas" aria-label="Play area. Press letter keys or tap to spawn objects.">
+          <canvas id="play-bg-canvas" class="play__bg-canvas" aria-hidden="true"></canvas>
+          <canvas id="play-fx-canvas" class="play__fx-canvas" aria-hidden="true"></canvas>
+          <header class="play__header">
+            <span id="counter" class="play__pill">0 keys smashed</span>
+          </header>
+          <div id="esc-hold-indicator" class="esc-hold-indicator" hidden>
+            <span class="esc-hold-indicator__label">Hold Esc to finish session</span>
+            <div class="esc-hold-indicator__track">
+              <div id="esc-hold-fill" class="esc-hold-indicator__fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="smash-report" class="smash-report" hidden>
+        <div class="smash-report__card">
+          <h2 class="smash-report__title">🎉 Baby Smash Report</h2>
+          <p class="smash-report__subtitle">Today’s keyboard adventure</p>
+
+          <dl class="smash-report__stats">
+            <div class="smash-report__row">
+              <dt>Score:</dt>
+              <dd><strong id="report-score">0</strong> keys smashed</dd>
+            </div>
+            <div class="smash-report__row">
+              <dt>Duration:</dt>
+              <dd><strong id="report-duration">0</strong> seconds</dd>
+            </div>
+            <div class="smash-report__row">
+              <dt>Chaos level:</dt>
+              <dd id="report-chaos">Tiny chaos</dd>
+            </div>
+          </dl>
+
+          <p id="report-tagline" class="smash-report__tagline">😎 Just getting started</p>
+
+          <div class="smash-report__actions">
+            <button id="report-copy" class="smash-report__primary" type="button">
+              📋 Copy story image
+            </button>
+            <button id="report-keep" class="smash-report__secondary" type="button">
+              🔄 Keep smashing
+            </button>
+          </div>
+
+          <p id="report-copy-status" class="smash-report__copy-status" aria-live="polite"></p>
+          <p class="smash-report__footer">babytyping.com</p>
+        </div>
+      </section>
+
+      <aside id="parent-panel" class="parent-panel" hidden>
+        <div class="parent-panel__dialog" tabindex="-1" role="dialog" aria-labelledby="parent-title">
+          <h2 id="parent-title">Parent settings</h2>
+          <p class="parent-panel__hint">These controls are hidden from little fingers.</p>
+
+          <label class="parent-panel__field">
+            <span>Background theme</span>
+            <select id="setting-theme"></select>
+          </label>
+
+          <label class="parent-panel__toggle">
+            <input id="setting-letters" type="checkbox" checked />
+            <span>Show letters with emoji</span>
+          </label>
+
+          <label class="parent-panel__toggle">
+            <input id="setting-tts" type="checkbox" checked />
+            <span>Speak object names</span>
+          </label>
+
+          <label class="parent-panel__toggle">
+            <input id="setting-notes" type="checkbox" checked />
+            <span>Play soothing notes</span>
+          </label>
+
+          <p class="parent-panel__stat">Session counter: <strong id="parent-counter">0</strong></p>
+
+          <div class="parent-panel__actions">
+            <button id="parent-reset" type="button">Reset session</button>
+            <button id="parent-exit-fullscreen" type="button">Exit fullscreen</button>
+            <button id="parent-back" class="parent-panel__primary" type="button">Back to play</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

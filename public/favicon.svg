@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Baby Typing">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7dd3fc"/>
+      <stop offset="0.45" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f9a8d4"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="18" y1="10" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#312e81" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+
+  <circle cx="11" cy="15" r="2.2" fill="#ffffff" opacity="0.85"/>
+  <circle cx="53" cy="12" r="2.8" fill="#ffffff" opacity="0.9"/>
+  <circle cx="52" cy="50" r="2" fill="#fde047" opacity="0.95"/>
+  <circle cx="14" cy="49" r="1.8" fill="#ffffff" opacity="0.65"/>
+
+  <g filter="url(#soft)">
+    <path
+      fill="url(#letter)"
+      fill-rule="evenodd"
+      stroke="#ffffff"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+      d="M 21 13
+         H 35
+         C 46 13 51.5 18.5 51.5 26.5
+         C 51.5 31.5 49 35 44.5 37
+         C 49.5 39 52.5 42.5 52.5 48
+         C 52.5 55.5 46 61 36.5 61
+         H 21
+         V 13
+         Z
+         M 29 21
+         H 34.5
+         C 38.8 21 41.2 23.2 41.2 26.8
+         C 41.2 30.3 38.8 32.5 34.5 32.5
+         H 29
+         V 21
+         Z
+         M 29 38.5
+         H 35.5
+         C 40.2 38.5 42.8 41 42.8 45.2
+         C 42.8 49.2 40.2 51.5 35.5 51.5
+         H 29
+         V 38.5
+         Z"
+    />
+  </g>
+</svg>
