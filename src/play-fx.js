@@ -1,9 +1,12 @@
 const TRAIL_COLORS = ['#fbbf24', '#f472b6', '#38bdf8', '#a78bfa', '#4ade80', '#fb7185', '#fde047', '#c084fc'];
 const SPARKLE_COLORS = ['#fbbf24', '#f472b6', '#38bdf8', '#a78bfa', '#4ade80', '#ffffff', '#fde047'];
 const SPARKLE_GLYPHS = ['✨', '⭐', '🎉', '💫', '✦', '★'];
+const FIRECRACKER_COLORS = ['#ffffff', '#fff59d', '#ffd54f', '#ffb300', '#ff6f00', '#ff5252', '#ffab40', '#ffee58'];
 
 const MAX_TRAIL_SEGMENTS = 72;
 const TRAIL_FADE_RATE = 0.028;
+const CURSOR_SPARKLE_DIST = 20;
+const MAX_FX_PARTICLES = 260;
 
 const BG_THEMES = {
   stars: {
@@ -99,6 +102,8 @@ export function createPlayFx({ canvasEl, bgCanvas, fxCanvas, getTheme }) {
   let pointerY = -9999;
   let lastPointerX = -9999;
   let lastPointerY = -9999;
+  let lastSparkleX = -9999;
+  let lastSparkleY = -9999;
   let pointerInside = false;
   let hueOffset = 0;
   let time = 0;
@@ -199,15 +204,87 @@ export function createPlayFx({ canvasEl, bgCanvas, fxCanvas, getTheme }) {
     }
 
     if (pointerInside) {
-      const head = fxCtx.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, 10);
-      head.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-      head.addColorStop(0.45, 'rgba(255, 255, 255, 0.35)');
+      const head = fxCtx.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, 16);
+      head.addColorStop(0, 'rgba(255, 255, 220, 0.95)');
+      head.addColorStop(0.35, 'rgba(255, 180, 60, 0.55)');
+      head.addColorStop(0.7, 'rgba(255, 80, 30, 0.2)');
       head.addColorStop(1, 'transparent');
       fxCtx.fillStyle = head;
       fxCtx.beginPath();
-      fxCtx.arc(pointerX, pointerY, 10, 0, Math.PI * 2);
+      fxCtx.arc(pointerX, pointerY, 16, 0, Math.PI * 2);
       fxCtx.fill();
     }
+  }
+
+  function trimFxParticles() {
+    if (fxParticles.length > MAX_FX_PARTICLES) {
+      fxParticles.splice(0, fxParticles.length - MAX_FX_PARTICLES);
+    }
+  }
+
+  function addFirecrackerBurst(x, y) {
+    fxParticles.push({
+      kind: 'flash',
+      x,
+      y,
+      vx: 0,
+      vy: 0,
+      life: 1,
+      decay: 0.14,
+      size: 6,
+      maxSize: 42 + Math.random() * 12,
+    });
+
+    const sparkCount = 16 + Math.floor(Math.random() * 10);
+    for (let i = 0; i < sparkCount; i += 1) {
+      const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+      const speed = 3.5 + Math.random() * 6;
+      fxParticles.push({
+        kind: 'spark',
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 0.65 + Math.random() * 0.35,
+        decay: 0.038 + Math.random() * 0.022,
+        size: 1.8 + Math.random() * 2.8,
+        color: FIRECRACKER_COLORS[i % FIRECRACKER_COLORS.length],
+        drag: 0.965 + Math.random() * 0.02,
+      });
+    }
+
+    for (let i = 0; i < 8; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.8 + Math.random() * 3.5;
+      fxParticles.push({
+        kind: 'ember',
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.8,
+        life: 0.75 + Math.random() * 0.25,
+        decay: 0.022 + Math.random() * 0.014,
+        size: 2.5 + Math.random() * 4,
+        color: FIRECRACKER_COLORS[Math.floor(Math.random() * FIRECRACKER_COLORS.length)],
+      });
+    }
+
+    for (let ring = 0; ring < 2; ring += 1) {
+      fxParticles.push({
+        kind: 'ring',
+        x,
+        y,
+        vx: 0,
+        vy: 0,
+        life: 1,
+        decay: 0.05 + ring * 0.012,
+        size: 5 + ring * 4,
+        maxSize: 34 + ring * 18 + Math.random() * 12,
+        color: ring === 0 ? '#fff8e1' : FIRECRACKER_COLORS[3 + ring],
+      });
+    }
+
+    trimFxParticles();
   }
 
   function sparkleReveal(x, y) {
@@ -400,15 +477,68 @@ export function createPlayFx({ canvasEl, bgCanvas, fxCanvas, getTheme }) {
       p.y += p.vy;
 
       if (p.kind === 'ring') {
-        p.size += 1.8;
+        p.size += 2.4;
         fxCtx.strokeStyle = p.color;
-        fxCtx.globalAlpha = p.life * 0.7;
-        fxCtx.lineWidth = 2;
+        fxCtx.globalAlpha = p.life * 0.75;
+        fxCtx.lineWidth = 2.5;
         fxCtx.beginPath();
         fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         fxCtx.stroke();
         fxCtx.globalAlpha = 1;
         return p.size < p.maxSize;
+      }
+
+      if (p.kind === 'flash') {
+        p.size += 3.2;
+        const grad = fxCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+        grad.addColorStop(0, `rgba(255, 255, 240, ${p.life * 0.98})`);
+        grad.addColorStop(0.25, `rgba(255, 220, 100, ${p.life * 0.75})`);
+        grad.addColorStop(0.55, `rgba(255, 120, 40, ${p.life * 0.4})`);
+        grad.addColorStop(1, 'transparent');
+        fxCtx.fillStyle = grad;
+        fxCtx.globalAlpha = 1;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+        return p.size < p.maxSize;
+      }
+
+      if (p.kind === 'spark') {
+        p.vx *= p.drag;
+        p.vy *= p.drag;
+        p.vy += 0.14;
+        const tailX = p.x - p.vx * 2.4;
+        const tailY = p.y - p.vy * 2.4;
+        const grad = fxCtx.createLinearGradient(tailX, tailY, p.x, p.y);
+        grad.addColorStop(0, 'transparent');
+        grad.addColorStop(0.45, p.color);
+        grad.addColorStop(1, '#ffffff');
+        fxCtx.globalAlpha = p.life;
+        fxCtx.strokeStyle = grad;
+        fxCtx.lineWidth = p.size;
+        fxCtx.lineCap = 'round';
+        fxCtx.beginPath();
+        fxCtx.moveTo(tailX, tailY);
+        fxCtx.lineTo(p.x, p.y);
+        fxCtx.stroke();
+        fxCtx.globalAlpha = 1;
+        return true;
+      }
+
+      if (p.kind === 'ember') {
+        p.vy += 0.1;
+        p.vx *= 0.985;
+        const glow = fxCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.2);
+        glow.addColorStop(0, `rgba(255, 255, 220, ${p.life * 0.95})`);
+        glow.addColorStop(0.4, p.color);
+        glow.addColorStop(1, 'transparent');
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = glow;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.globalAlpha = 1;
+        return true;
       }
 
       p.vy += 0.06;
@@ -419,7 +549,7 @@ export function createPlayFx({ canvasEl, bgCanvas, fxCanvas, getTheme }) {
       fxCtx.globalAlpha = p.life;
 
       if (p.glyph) {
-        fxCtx.font = `${16 + p.size}px system-ui, sans-serif`;
+        fxCtx.font = `${22 + p.size * 1.4}px system-ui, sans-serif`;
         fxCtx.textAlign = 'center';
         fxCtx.textBaseline = 'middle';
         fxCtx.fillText(p.glyph, 0, 0);
@@ -456,6 +586,11 @@ export function createPlayFx({ canvasEl, bgCanvas, fxCanvas, getTheme }) {
     pointerY = event.clientY - rect.top;
     lastPointerX = pointerX;
     lastPointerY = pointerY;
+    lastSparkleX = pointerX;
+    lastSparkleY = pointerY;
+    if (event.pointerType === 'mouse') {
+      addFirecrackerBurst(pointerX, pointerY);
+    }
   }
 
   function onPointerLeave() {
@@ -471,6 +606,15 @@ export function createPlayFx({ canvasEl, bgCanvas, fxCanvas, getTheme }) {
 
     if (pointerInside) {
       addTrailSegment(lastPointerX, lastPointerY, x, y);
+    }
+
+    if (event.pointerType === 'mouse') {
+      const sparkleDist = Math.hypot(x - lastSparkleX, y - lastSparkleY);
+      if (sparkleDist >= CURSOR_SPARKLE_DIST) {
+        addFirecrackerBurst(x, y);
+        lastSparkleX = x;
+        lastSparkleY = y;
+      }
     }
 
     pointerX = x;

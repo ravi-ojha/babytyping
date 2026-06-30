@@ -10,7 +10,7 @@ export const THEME_IDS = Object.keys(THEMES);
 export const DEFAULT_SETTINGS = {
   theme: 'stars',
   showLetters: true,
-  ttsEnabled: true,
+  ttsEnabled: false,
   noteSoundsEnabled: true,
 };
 
